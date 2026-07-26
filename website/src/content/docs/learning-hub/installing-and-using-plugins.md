@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-07-13
+lastUpdated: 2026-07-26
 estimatedReadingTime: '8 minutes'
 tags:
   - plugins
@@ -304,6 +304,12 @@ A: Yes. You can create a private plugin marketplace in an internal GitHub reposi
 **Q: What happens if I uninstall a plugin?**
 
 A: The plugin's agents, skills, and hooks are removed from Copilot, and any cached plugin data stored on disk is also cleaned up. Any work already done with those tools is unaffected — only future sessions lose access.
+
+## Open Plugin Spec v1 Support
+
+*(v1.0.74+)* GitHub Copilot CLI now supports **Open Plugin Spec v1** plugin manifests, in addition to the existing `plugin.json` format. If you have an existing plugin built with the Open Plugin Spec, it can be installed directly without any manifest conversion.
+
+Copilot CLI also reads `mcp.json` configuration files placed in a plugin's root directory, automatically registering the MCP servers it defines when the plugin is loaded. This means plugins can bundle MCP server configurations in a widely compatible format — the same `mcp.json` you might already use with VS Code or other tools.
 
 ## Next Steps
 

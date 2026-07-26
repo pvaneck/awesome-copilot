@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-07-13
+lastUpdated: 2026-07-26
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -368,6 +368,14 @@ Run ESLint after the agent finishes responding and block if there are errors:
 ```
 
 If the lint command exits with a non-zero status, the action is blocked.
+
+> **Loop protection (v1.0.72+)**: If an `agentStop` hook always blocks (exits non-zero), the CLI ends the turn after 8 consecutive blocks to prevent infinite loops. The hook receives a `stop_hook_active` flag in its JSON input when this forced continuation occurs, allowing the hook to detect and handle it gracefully:
+>
+> ```json
+> { "stop_hook_active": true, ... }
+> ```
+>
+> Use this flag to self-limit: skip the blocking check or log a warning instead of blocking when the CLI is in forced-continue mode. This prevents scenarios where a failing linter or validator traps the agent in an unrecoverable loop.
 
 ### Security Gating with preToolUse
 
